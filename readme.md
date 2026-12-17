@@ -1,0 +1,1 @@
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/TofuDrivenDev/shell-setup/HEAD/main.sh)"
