@@ -7,14 +7,17 @@ OK="\033[1;32m" # Green
 ERR="\033[1;31m" # Red
 RESET="\033[0m"
 
+# Obtain sudo
+sudo -v
+
 # Determine the package manager based on the OS
 if [[ -f /etc/debian_version ]]; then
     PKG_MGR="apt"
-    PKG_CMD="sudo apt"
+    PKG_CMD="apt install"
     PKG_EXIST="dpkg -l"
 elif [[ -f /etc/redhat-release ]]; then
     PKG_MGR="yum"
-    PKG_CMD="sudo yum -y"
+    PKG_CMD="yum install -y"
     PKG_EXIST="yum list installed"
 elif [[ "$OSTYPE" == "darwin"* ]]; then
     if ! command -v brew &> /dev/null; then
