@@ -27,7 +27,7 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
     echo -e "${OK}✅ Homebrew has been installed.${RESET}"
 
     PKG_MGR="brew"
-    PKG_CMD="brew"
+    PKG_CMD="brew install -y"
     PKG_EXIST="brew list"
 else
     echo "Unsupported OS. Please configure the package manager manually."
@@ -39,7 +39,7 @@ echo -e "${INFO}Package manager set to: $PKG_MGR${RESET}"
 # -u: Update package registry
 if [[ "$1" == "-u" ]]; then
     echo -e "${INFO}Updating package manager...${RESET}"
-    $PKG_CMD update
+    $PKG_MGR update
 fi
 
 
@@ -50,7 +50,7 @@ install_package() {
 
     if ! $PKG_EXIST "$pkg_name" &> /dev/null; then
         echo -e "${INFO}🛠️ Installing $pkg_name...${RESET}"
-        $PKG_CMD install "$pkg_name"
+        $PKG_CMD "$pkg_name"
     fi
 
     echo -e "${OK}✅ $pkg_name has been installed.${RESET}"
@@ -133,10 +133,10 @@ install_fd() { # https://github.com/sharkdp/fd#installation
         echo -e "${INFO}🛠️ Installing fd...${RESET}"
 
         if [[ "$PKG_MGR" == "apt" ]]; then
-            $PKG_CMD install fd-find
+            $PKG_CMD fd-find
             ln -s "$(which fdfind)" /usr/local/bin/fd # fd -> fdfind
         else
-            $PKG_CMD install fd
+            $PKG_CMD fd
         fi
     fi
 
@@ -154,7 +154,7 @@ install_ripgrep() { # https://github.com/BurntSushi/ripgrep#installation
             sudo yum-config-manager --add-repo=https://copr.fedorainfracloud.org/coprs/carlwgeorge/ripgrep/repo/epel-7/carlwgeorge-ripgrep-epel-7.repo
             sudo yum install ripgrep
         else
-            $PKG_CMD install ripgrep
+            $PKG_CMD ripgrep
         fi
     fi
     
@@ -168,7 +168,7 @@ install_autojump() { # https://github.com/wting/autojump#installation
         echo -e "${INFO}🛠️ Installing autojump...${RESET}"
         # TODO: debian needs manual activation
         # https://github.com/wting/autojump#installation
-        $PKG_CMD install autojump 
+        $PKG_CMD autojump 
     fi
 
     echo -e "${OK}✅ autojump has been installed.${RESET}"
