@@ -89,6 +89,9 @@ unquarantine_app() {
     fi  
 }
 
+install_package 'git'
+install_package 'uv'
+install_package 'sourcetree'
 install_package 'tlrc' # https://github.com/tldr-pages/tldr#how-do-i-use-it
 install_package 'bat' # https://github.com/sharkdp/bat#installation
 install_package 'duf' # https://github.com/muesli/duf#installation
@@ -101,9 +104,25 @@ install_package 'zoxide' # https://github.com/ajeetdsouza/zoxide#installation
 install_package 'bruno' # https://github.com/usebruno/bruno#installation
 install_package 'zstd' # https://facebook.github.io/zstd/
 
+install_vscode() {
+    if ! command -v code &> /dev/null; then 
+        echo -e "${INFO}🛠️ Installing vscode...${RESET}"
+
+        if [[ "$PKG_MGR" == "apt" ]]; then
+            # $PKG_CMD code
+            echo "TODO: install vscode via apt"
+            exit 1
+        else
+            $PKG_CMD --cask visual-studio-code
+        fi
+    fi
+
+    echo -e "${OK}✅ vscode has been installed.${RESET}"
+}
+install_vscode
 
 install_node() {
-    # Can't use command -v bcuz nvm is weird
+    # Can't use command -v bcuz nvm is weird 
     if ! [ -n "$NVM_DIR" ] &> /dev/null; then
         echo -e "${INFO}🛠️ Installing NVM...${RESET}"
         curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
