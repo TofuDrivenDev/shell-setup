@@ -89,8 +89,7 @@ unquarantine_app() {
     fi  
 }
 
-
-install_package 'tldr' # https://github.com/tldr-pages/tldr#how-do-i-use-it
+install_package 'tlrc' # https://github.com/tldr-pages/tldr#how-do-i-use-it
 install_package 'bat' # https://github.com/sharkdp/bat#installation
 install_package 'duf' # https://github.com/muesli/duf#installation
 install_package 'lazygit' # https://github.com/jesseduffield/lazygit#installation
